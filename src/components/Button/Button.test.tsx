@@ -13,7 +13,7 @@ describe('Button Component', () => {
     });
 
     test('calls onClick handler when clicked', () => {
-        const handleClick = vi.fn();
+        const handleClick = vi.fn<(event: React.MouseEvent<HTMLElement>) => void>();
         render(
             <Button type={ButtonType.BUTTON} onClick={handleClick}>
                 Click Me

@@ -19,9 +19,11 @@ jobs:
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: 'pnpm'
-            - name: pnpm install, build and test
+            - name: pnpm install, check, lint, build and test
               run: |
                   pnpm install --frozen-lockfile
+                  pnpm format:check
+                  pnpm lint
                   pnpm build
                   pnpm test --run
               env:

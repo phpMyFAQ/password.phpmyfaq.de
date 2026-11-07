@@ -1,0 +1,16 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "semi": true,
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "printWidth": 120,
+    "tabWidth": 4,
+    "useTabs": false,
+    "arrowParens": "always",
+    "endOfLine": "lf",
+    "insertFinalNewline": true,
+    "bracketSpacing": true,
+    "jsxSingleQuote": false,
+    "sortPackageJson": false,
+    "ignorePatterns": ["node_modules", "build", "dist", "pnpm-lock.yaml", "*.min.js", "*.min.css", "public", ".claude"]
+}

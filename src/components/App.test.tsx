@@ -60,7 +60,7 @@ describe('App Component', () => {
             expect(screen.getByDisplayValue(expectedHash)).toBeInTheDocument();
         });
 
-        const writeText = vi.fn().mockResolvedValue(undefined);
+        const writeText = vi.fn<(text: string) => Promise<void>>().mockResolvedValue(undefined);
         Object.defineProperty(navigator, 'clipboard', {
             value: { writeText },
             configurable: true,
