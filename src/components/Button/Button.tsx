@@ -1,4 +1,5 @@
 import React from 'react';
+import styles from './Button.module.scss';
 
 export enum ButtonType {
     BUTTON = 'button',
@@ -13,11 +14,7 @@ interface ButtonProps {
 
 export const Button: React.FC<ButtonProps> = ({ type, children, onClick }) => {
     return (
-        <button
-            className="btn btn-primary btn-lg mt-4"
-            onClick={onClick}
-            type={type} // Fixed the attribute name
-        >
+        <button className={styles.button} onClick={onClick} type={type}>
             {children}
         </button>
     );

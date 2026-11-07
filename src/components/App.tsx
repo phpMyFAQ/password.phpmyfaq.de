@@ -1,6 +1,6 @@
 import React, { ChangeEvent, FormEvent, useState } from 'react';
-import Toast from 'react-bootstrap/Toast';
 
+import { ThemeProvider } from '../theme/ThemeContext';
 import { Header } from './Header/Header';
 import { Input } from './Input/Input';
 import { InputPassword } from './InputPassword/InputPassword';
@@ -8,18 +8,22 @@ import { Button, ButtonType } from './Button/Button';
 import { generateHash } from '../services/generateHash';
 import { InputReadonly } from './InputReadonly/InputReadonly';
 import { Footer } from './Footer/Footer';
+import styles from './App.module.scss';
 
 export const App: React.FC = () => {
-    const title = 'Password Hash Generator Tool for phpMyFAQ';
-
     const [formData, setFormData] = useState({
         salt: '',
         userName: '',
         password: '',
         generatedHash: '',
     });
-    const [showToast, setShowToast] = useState(false);
-    const [toastMessage, setToastMessage] = useState('');
+    const [statusMessage, setStatusMessage] = useState('');
+    const [statusIsError, setStatusIsError] = useState(false);
+
+    const showStatus = (message: string, isError = false) => {
+        setStatusMessage(message);
+        setStatusIsError(isError);
+    };
 
     // Handle input change
     const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -36,8 +40,7 @@ export const App: React.FC = () => {
         const { userName, password, salt } = formData;
 
         if (!userName || !password || !salt) {
-            setToastMessage('Please fill in all fields.');
-            setShowToast(true);
+            showStatus('Please fill in all fields.', true);
             return;
         }
 
@@ -46,87 +49,79 @@ export const App: React.FC = () => {
             ...prevData,
             generatedHash: hash,
         }));
-        setToastMessage('Hash generated successfully!');
-        setShowToast(true);
+        showStatus('Hash generated successfully!');
     };
 
     const { salt, userName, password, generatedHash } = formData;
 
     return (
-        <>
-            {/* Toast Notification */}
-            <div className="position-absolute w-100 d-flex flex-column p-4">
-                <Toast
-                    onClose={() => setShowToast(false)}
-                    show={showToast}
-                    delay={3000}
-                    autohide
-                    style={{
-                        position: 'absolute',
-                        top: '1em',
-                        right: '1em',
-                    }}
-                >
-                    <Toast.Header>
-                        <strong className="mr-auto">{title}</strong>
-                    </Toast.Header>
-                    <Toast.Body>{toastMessage}</Toast.Body>
-                </Toast>
-            </div>
-
-            {/* Main Content */}
-            <div className="App container">
-                <Header title={title} />
-                <div className="row justify-content-md-center">
-                    <div className="col-lg-6 col-sm-12">
-                        <form onSubmit={handleSubmit}>
-                            <Input
-                                label="Your phpMyFAQ Salt"
-                                onChange={handleInputChange}
-                                value={salt}
-                                name="salt"
-                                required
-                            />
-                            <Input
-                                label="Your Username"
-                                onChange={handleInputChange}
-                                value={userName}
-                                name="userName"
-                                required
-                            />
-                            <InputPassword
-                                label="New Password"
-                                onChange={handleInputChange}
-                                value={password}
-                                name="password"
-                                required
-                            />
-                            <div className="text-center">
-                                <Button type={ButtonType.SUBMIT}>Generate hash!</Button>
-                            </div>
-
-                            {generatedHash && (
-                                <div className="mt-4">
-                                    <InputReadonly label="Generated Hash" value={generatedHash} />
-                                    <div className="text-center">
-                                        <Button
-                                            type={ButtonType.BUTTON}
-                                            onClick={async () => {
-                                                await navigator.clipboard.writeText(generatedHash);
-                                                setToastMessage('Generated hash successfully copied to clipboard!');
-                                                setShowToast(true);
-                                            }}
-                                        >
-                                            Copy to clipboard
-                                        </Button>
-                                    </div>
-                                </div>
-                            )}
-                        </form>
+        <ThemeProvider>
+            <Header />
+            <main className={styles.page}>
+                <div className={styles.container}>
+                    <div className={styles.pageHeader}>
+                        <h1>Password Hash Generator</h1>
+                        <p className={styles.description}>
+                            Generate a password hash for your phpMyFAQ installation. Enter the salt from your
+                            configuration, the username and the new password. Everything is calculated in your browser,
+                            nothing is sent to a server.
+                        </p>
                     </div>
+
+                    <form className={styles.card} onSubmit={handleSubmit}>
+                        <Input
+                            label="Your phpMyFAQ Salt"
+                            onChange={handleInputChange}
+                            value={salt}
+                            name="salt"
+                            required
+                        />
+                        <Input
+                            label="Your Username"
+                            onChange={handleInputChange}
+                            value={userName}
+                            name="userName"
+                            required
+                        />
+                        <InputPassword
+                            label="New Password"
+                            onChange={handleInputChange}
+                            value={password}
+                            name="password"
+                            required
+                        />
+                        <div className={styles.actions}>
+                            <Button type={ButtonType.SUBMIT}>Generate hash!</Button>
+                        </div>
+
+                        <p
+                            role="status"
+                            aria-live="polite"
+                            className={`${styles.status} ${statusIsError ? styles.statusError : ''}`}
+                        >
+                            {statusMessage}
+                        </p>
+
+                        {generatedHash && (
+                            <div className={styles.result}>
+                                <InputReadonly label="Generated Hash" value={generatedHash} />
+                                <div className={styles.actions}>
+                                    <Button
+                                        type={ButtonType.BUTTON}
+                                        onClick={async () => {
+                                            await navigator.clipboard.writeText(generatedHash);
+                                            showStatus('Generated hash successfully copied to clipboard!');
+                                        }}
+                                    >
+                                        Copy to clipboard
+                                    </Button>
+                                </div>
+                            </div>
+                        )}
+                    </form>
                 </div>
-                <Footer />
-            </div>
-        </>
+            </main>
+            <Footer />
+        </ThemeProvider>
     );
 };

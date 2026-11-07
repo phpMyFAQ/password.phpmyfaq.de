@@ -1,5 +1,5 @@
 import React, { ChangeEvent } from 'react';
-import './Input.css';
+import styles from './FormField.module.scss';
 
 interface InputProps {
     label: string;
@@ -11,13 +11,13 @@ interface InputProps {
 
 export const Input: React.FC<InputProps> = ({ label, value, name, onChange, required }) => {
     return (
-        <div className="form-group mb-4">
-            <label className="form-label" htmlFor={name}>
+        <div className={styles.field}>
+            <label className={styles.label} htmlFor={name}>
                 {label}
             </label>
             <input
                 id={name}
-                className="form-control"
+                className={styles.input}
                 type="text"
                 name={name}
                 value={value}

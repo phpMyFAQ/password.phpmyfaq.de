@@ -6,7 +6,8 @@ import { App } from './App';
 describe('App Component', () => {
     test('renders the main heading', () => {
         render(<App />);
-        expect(screen.getByRole('heading', { name: /Password Hash Generator Tool for phpMyFAQ/i })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 1, name: 'Password Hash Generator' })).toBeInTheDocument();
+        expect(screen.getByText(/Generate a password hash for your phpMyFAQ installation/i)).toBeInTheDocument();
     });
 
     test('renders all three input fields and the submit button', () => {
@@ -17,12 +18,12 @@ describe('App Component', () => {
         expect(screen.getByRole('button', { name: /Generate hash!/i })).toBeInTheDocument();
     });
 
-    test('shows validation toast when submitting with empty fields', async () => {
+    test('shows a validation status message when submitting with empty fields', async () => {
         render(<App />);
         const form = screen.getByRole('button', { name: /Generate hash!/i }).closest('form')!;
         fireEvent.submit(form);
         await waitFor(() => {
-            expect(screen.getByText(/Please fill in all fields\./i)).toBeInTheDocument();
+            expect(screen.getByRole('status')).toHaveTextContent('Please fill in all fields.');
         });
     });
 

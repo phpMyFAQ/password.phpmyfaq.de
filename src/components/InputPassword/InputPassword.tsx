@@ -1,4 +1,5 @@
 import React, { ChangeEvent } from 'react';
+import styles from '../Input/FormField.module.scss';
 
 interface InputPasswordProps {
     label: string;
@@ -10,14 +11,13 @@ interface InputPasswordProps {
 
 export const InputPassword: React.FC<InputPasswordProps> = ({ label, value, name, onChange, required }) => {
     return (
-        <div className="form-group">
-            <label className="form-label" htmlFor={name}>
+        <div className={styles.field}>
+            <label className={styles.label} htmlFor={name}>
                 {label}
-            </label>{' '}
-            {/* Add Bootstrap form-label class */}
+            </label>
             <input
                 id={name}
-                className="form-control"
+                className={styles.input}
                 type="password"
                 name={name}
                 value={value}

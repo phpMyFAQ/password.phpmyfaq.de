@@ -29,3 +29,6 @@ yarn-error.log*
 # editor / agent
 .claude/
 .idea/
+
+# pnpm store created by sandboxed installs
+.pnpm-store/

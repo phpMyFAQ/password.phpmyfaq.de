@@ -2,23 +2,40 @@ import { render, screen } from '@testing-library/react';
 import { Footer } from './Footer';
 
 describe('Footer Component', () => {
-    test('renders the copyright year range', () => {
+    test('renders the copyright line with the current year', () => {
         render(<Footer />);
-        expect(screen.getByText(/2019 - 2026/)).toBeInTheDocument();
+        const year = new Date().getFullYear();
+        expect(screen.getByText(new RegExp(`2001-${year}`))).toBeInTheDocument();
+        expect(screen.getByText(/by Thorsten Rinne and the phpMyFAQ Team/)).toBeInTheDocument();
     });
 
-    test('renders the author link with correct href and target', () => {
+    test('renders links to the main site', () => {
         render(<Footer />);
-        const link = screen.getByRole('link', { name: /Thorsten Rinne/ });
-        expect(link).toHaveAttribute('href', 'https://www.rinne.info/');
-        expect(link).toHaveAttribute('target', '_blank');
-        expect(link).toHaveAttribute('rel', 'noreferrer');
+        expect(screen.getByRole('link', { name: 'Documentation' })).toHaveAttribute(
+            'href',
+            'https://www.phpmyfaq.de/documentation'
+        );
+        expect(screen.getByRole('link', { name: 'Security' })).toHaveAttribute(
+            'href',
+            'https://www.phpmyfaq.de/security'
+        );
+        expect(screen.getByRole('link', { name: 'Imprint' })).toHaveAttribute(
+            'href',
+            'https://www.phpmyfaq.de/imprint'
+        );
+        expect(screen.getByRole('link', { name: 'Privacy Notice' })).toHaveAttribute(
+            'href',
+            'https://www.phpmyfaq.de/privacy'
+        );
     });
 
-    test('renders accessible emoji labels', () => {
+    test('renders social links with accessible names', () => {
         render(<Footer />);
-        expect(screen.getByLabelText('heart')).toBeInTheDocument();
-        expect(screen.getByLabelText('coffee')).toBeInTheDocument();
-        expect(screen.getByLabelText('copyright')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'phpMyFAQ at Github' })).toHaveAttribute(
+            'href',
+            'https://github.com/thorsten/phpMyFAQ'
+        );
+        expect(screen.getByRole('link', { name: 'phpMyFAQ Discord Community' })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Mail me!' })).toHaveAttribute('href', 'mailto:thorsten@phpmyfaq.de');
     });
 });
